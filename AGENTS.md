@@ -14,7 +14,7 @@ The engine itself is closed source.
 > [!WARNING]
 > **Free / development tier: the first request takes ~7–10 s (warm-up).** The engine scales to zero when idle: the
 > first request after a quiet spell takes ~7–10 s, then ~0.5 s per scan; it stays warm ~15 minutes after the last
-> request. In code you generate: call `POST https://vend-id.com/v1/warmup` (same Bearer key, no body, free) when the
+> request. In code you generate: call `POST https://api.vend-id.com/v1/warmup` (same Bearer key, no body, free) when the
 > page or scan screen opens without awaiting it; use client timeouts of 30 s or more; never treat a slow first read as
 > an error. Paid and volume plans: always warm.
 
@@ -28,13 +28,13 @@ The engine itself is closed source.
    `const r = await VendIdMrz.open({ key })` (camera) or `VendIdMrz.scanImage({ key, image: file })` (upload).
    Fill the form from `r.surname`, `r.given_names`, `r.birth_date`, `r.sex`, `r.nationality`, `r.document_number`,
    `r.expiry_date`, `r.issuing_state`, `r.document_type`.
-3. Public page: do not ship the key. Add a server route that forwards the body to `https://vend-id.com/v1/mrz` with
+3. Public page: do not ship the key. Add a server route that forwards the body to `https://api.vend-id.com/v1/mrz` with
    `Authorization: Bearer $VENDID_API_KEY`, and call `VendIdMrz.open({ key: 'server', apiBase: '/api/vendid' })`
    (frames go to `/api/vendid/v1/mrz`). Next.js and Express versions: llms-full.txt, "Keep the key off public pages".
-4. Server only: `POST https://vend-id.com/v1/mrz`, `Authorization: Bearer <key>`, multipart field `image` or a raw
-   `image/jpeg|png|webp` body, max 10 MB, timeout 30 s (free-tier cold start ~7–10 s; `POST /v1/warmup` first). See `examples/node`, `examples/python`, `examples/curl`.
+4. Server only: `POST https://api.vend-id.com/v1/mrz`, `Authorization: Bearer <key>`, multipart field `image` or a raw
+   `image/jpeg|png|webp` body, max 8 MB, timeout 30 s (free-tier cold start ~7–10 s; `POST /v1/warmup` first). See `examples/node`, `examples/python`, `examples/curl`.
 5. Handle errors by `error` code: 422 `no_document` | `no_mrz` | `blurry` | `check_digits` (ask for a better photo),
-   401 `missing_api_key` | `invalid_api_key`, 413 `body_too_large`, 415 `unsupported_image` (not an image: fix the file, don't retry), 429 `quota_exceeded` (abuse cap only, 10,000 calls a month), 502 `engine_unavailable`
+   401 `missing_api_key` | `invalid_api_key`, 413 `image_too_large` (over 8 MB), 415 `unsupported_image` (not an image: fix the file, don't retry), 502 `engine_unavailable`
    (retry once). In `mrz.js`: `err.code === 'closed'` (user closed), `err.name === 'VendIdMrzTimeoutError'` (25 s).
 6. Test with the ICAO specimen, free and never counted: https://vend-id.com/sdk/specimen.jpg (`examples/specimen.jpg`).
    Expect `ERIKSSON`, `ANNA MARIA`, `L898902C3`, born `1974-08-12`, expired `2012-04-15`, `"specimen": true`.

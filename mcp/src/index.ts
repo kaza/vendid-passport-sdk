@@ -19,9 +19,9 @@ server.registerTool('scan_mrz', {
   description: 'Read the machine-readable zone of a passport (TD3), ID card (TD1) or TD2 document from an image with the VendID MRZ API. ' +
     'Returns JSON: surname, given_names, document_number, nationality, birth_date, expiry_date (ISO), sex, issuing_state, document_type, ' +
     'optional_data, check_digits (all true on success), mrz lines. On failure: HTTP status and an error code (no_document, no_mrz, blurry, ' +
-    'check_digits, invalid_api_key, quota_exceeded, …). Free test image: https://vend-id.com/sdk/specimen.jpg (never counted).',
+    'check_digits, invalid_api_key, …). Free test image: https://vend-id.com/sdk/specimen.jpg (never counted).',
   inputSchema: {
-    image_path: z.string().optional().describe('Path to a local JPEG, PNG or WebP image (max 10 MB)'),
+    image_path: z.string().optional().describe('Path to a local JPEG, PNG or WebP image (max 8 MB)'),
     image_base64: z.string().optional().describe('The image as base64, or a data: URL'),
   },
 }, async (args) => {

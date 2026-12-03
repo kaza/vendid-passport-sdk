@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-03
+
+- The API moved to **https://api.vend-id.com** (GPU) — `https://vend-id.com/v1/*` now answers 410 `moved`. Same keys,
+  same paths, same answers. New: **https://api-cpu.vend-id.com**, the same API on CPU, always on (no cold start), free.
+  All examples, `openapi.yaml` (both servers), the Postman collection, `llms.txt`, `AGENTS.md` and the MCP server use the
+  new address.
+- Images up to 8 MB (413 `image_too_large`). No `429 quota_exceeded` any more.
+
 ## 2026-11-28
 
 - Free plan: past the 500 free scans a month the key keeps working; we contact you about a plan. `429 quota_exceeded` now only at the abuse cap (10,000 calls a month on one key); its `limit` and `used` count calls.

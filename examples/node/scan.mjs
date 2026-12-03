@@ -2,7 +2,7 @@
 //
 //   export VENDID_API_KEY=vid_...        # free key: https://vend-id.com/sdk#get-key
 //   node scan.mjs                        # reads the ICAO specimen in ../specimen.jpg
-//   node scan.mjs path/to/passport.jpg   # or your own image (JPEG, PNG or WebP, max 10 MB)
+//   node scan.mjs path/to/passport.jpg   # or your own image (JPEG, PNG or WebP, max 8 MB)
 
 import { readFile } from 'node:fs/promises'
 import { basename } from 'node:path'
@@ -18,7 +18,7 @@ const path = process.argv[2] ?? fileURLToPath(new URL('../specimen.jpg', import.
 const form = new FormData()
 form.append('image', new Blob([await readFile(path)], { type: 'image/jpeg' }), basename(path))
 
-const res = await fetch('https://vend-id.com/v1/mrz', {
+const res = await fetch('https://api.vend-id.com/v1/mrz', {
   method: 'POST',
   headers: { Authorization: `Bearer ${key}` },
   body: form,
@@ -27,7 +27,7 @@ const body = await res.json()
 
 if (!res.ok) {
   // 422: the image was read but gave no valid MRZ (body.error: no_document | no_mrz | blurry | check_digits).
-  // 401: key missing or unknown. 415: not a JPEG/PNG/WebP image. 429: abuse cap (10,000 calls a month). 502: reader unavailable, retry.
+  // 401: key missing or unknown. 415: not a JPEG/PNG/WebP image. 502: reader unavailable, retry.
   console.error(`HTTP ${res.status}: ${body.error}${body.message ? ` (${body.message})` : ''}`)
   console.log(JSON.stringify(body, null, 2))
   process.exit(1)

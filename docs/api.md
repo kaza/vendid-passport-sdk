@@ -8,15 +8,16 @@ examples.
 > idle. The first request after a quiet spell takes ~7–10 s; after that ~0.5 s per scan. It stays warm ~15 minutes
 > after the last request.
 >
-> - Call `POST https://vend-id.com/v1/warmup` with your key when your page or app opens (fire and forget; free,
->   never counted): `fetch('https://vend-id.com/v1/warmup', { method: 'POST', headers: { Authorization: 'Bearer ' + key } })`
+> - Call `POST https://api.vend-id.com/v1/warmup` with your key when your page or app opens (fire and forget; free,
+>   never counted): `fetch('https://api.vend-id.com/v1/warmup', { method: 'POST', headers: { Authorization: 'Bearer ' + key } })`
 > - Set client timeouts to **30 s or more**. `mrz.js` waits 25 s per request and shows „Starting the reader…" meanwhile.
 > - Paid and volume plans: always-warm engine, no cold start.
 
 ## Request
 
 ```
-POST https://vend-id.com/v1/mrz
+POST https://api.vend-id.com/v1/mrz        (GPU, fastest)
+POST https://api-cpu.vend-id.com/v1/mrz    (CPU, always on: no cold start; same key)
 Authorization: Bearer vid_...
 ```
 
@@ -25,7 +26,7 @@ Authorization: Bearer vid_...
 | multipart/form-data | the image in field `image` |
 | raw | the image bytes, `Content-Type: image/jpeg`, `image/png` or `image/webp` |
 
-- Max 10 MB. A photo of the data page or a whole camera frame both work: the document is found in the image.
+- Max 8 MB. A photo of the data page or a whole camera frame both work: the document is found in the image.
 - Passports (TD3), ID cards (TD1) and TD2 documents.
 - CORS is open (`Access-Control-Allow-Origin: *`), so a browser page on any origin can call it.
 - A key is `vid_` followed by 32 letters and digits. We keep only its hash: a lost key cannot be shown again, request a new one.
@@ -87,9 +88,8 @@ Every error is JSON with an `error` code.
 | 400 | `bad_request` | No image in the request | `message` |
 | 401 | `missing_api_key` | No `Authorization: Bearer` header | `get_key` |
 | 401 | `invalid_api_key` | A key we do not know | `get_key` |
-| 413 | `body_too_large` | Image over 10 MB | — |
+| 413 | `image_too_large` | Image over 8 MB | `message` |
 | 415 | `unsupported_image` | Not a JPEG, PNG or WebP image the reader can decode. Check the file; do not retry | `message` |
-| 429 | `quota_exceeded` | Abuse cap only: more than 10,000 calls a month on one key (20 × the free scans); resets on the 1st (UTC). Running past the 500 free scans never answers 429: the key keeps working and we contact you about a plan | `limit`, `used`, `message` |
 | 502 | `engine_unavailable` | The reader did not answer. Retry | `message` |
 
 Failed reads (422) are free. Only reads with valid check digits count.
@@ -98,9 +98,8 @@ Failed reads (422) are free. Only reads with valid check digits count.
 
 | | |
 |---|---|
-| Image size | 10 MB per request |
+| Image size | 8 MB per request |
 | Free plan | 500 successful reads per calendar month (UTC), no card. Past 500 the key keeps working; we contact you about a plan |
-| All calls, any outcome | at most 20 × the monthly plan per month (10,000 on the free plan), against abuse: the only 429 |
 | Key requests | 5 per minute per IP |
 | Client timeout | 30 s or more (free-tier cold start ~7–10 s) |
 | Cold start | free / development tier: engine scales to zero when idle, warm ~15 min after the last request; `POST /v1/warmup` wakes it (free). Paid and volume plans: always warm |

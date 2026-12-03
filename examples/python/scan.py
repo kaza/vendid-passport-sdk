@@ -2,7 +2,7 @@
 
     export VENDID_API_KEY=vid_...          # free key: https://vend-id.com/sdk#get-key
     python3 scan.py                        # reads the ICAO specimen in ../specimen.jpg
-    python3 scan.py path/to/passport.jpg   # or your own image (JPEG, PNG or WebP, max 10 MB)
+    python3 scan.py path/to/passport.jpg   # or your own image (JPEG, PNG or WebP, max 8 MB)
 """
 import json
 import mimetypes
@@ -12,7 +12,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-API = "https://vend-id.com/v1/mrz"
+API = "https://api.vend-id.com/v1/mrz"
 
 key = os.environ.get("VENDID_API_KEY")
 if not key:
@@ -32,7 +32,7 @@ try:
     with urllib.request.urlopen(req, timeout=60) as res:
         body = json.load(res)
 except urllib.error.HTTPError as err:
-    # 422: read but no valid MRZ (no_document | no_mrz | blurry | check_digits). 401: key. 415: not an image. 429: abuse cap (10,000 calls a month). 502: retry.
+    # 422: read but no valid MRZ (no_document | no_mrz | blurry | check_digits). 401: key. 415: not an image. 502: retry.
     body = json.load(err)
     print(json.dumps(body, indent=2))
     sys.exit(f"HTTP {err.code}: {body.get('error')}")
