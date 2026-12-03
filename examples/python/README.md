@@ -16,7 +16,7 @@ With [`requests`](https://pypi.org/project/requests/) the same call is:
 import os, requests
 
 r = requests.post(
-    "https://vend-id.com/v1/mrz",
+    "https://api.vend-id.com/v1/mrz",
     headers={"Authorization": f"Bearer {os.environ['VENDID_API_KEY']}"},
     files={"image": open("passport.jpg", "rb")},
 )

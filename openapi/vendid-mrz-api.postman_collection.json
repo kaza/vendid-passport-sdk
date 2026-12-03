@@ -10,7 +10,7 @@
           "request": {
             "name": "Read the MRZ of a passport or ID card image",
             "description": {
-              "content": "Body: `multipart/form-data` with the image in the field `image` (also accepted: `file`, `frame`), or the raw\nimage bytes with `Content-Type: image/jpeg`, `image/png` or `image/webp`. Max 10 MB. A photo of the data page\nor a whole camera frame both work: the document is found in the image. CORS is open.\n\nThe ICAO specimen passport (document number L898902C3, https://vend-id.com/sdk/specimen.jpg) is free and\nanswers with `\"specimen\": true`.\n",
+              "content": "Body: `multipart/form-data` with the image in the field `image` (also accepted: `file`, `frame`), or the raw\nimage bytes with `Content-Type: image/jpeg`, `image/png` or `image/webp`. Max 8 MB. A photo of the data page\nor a whole camera frame both work: the document is found in the image. CORS is open.\n\nThe ICAO specimen passport (document number L898902C3, https://vend-id.com/sdk/specimen.jpg) is free and\nanswers with `\"specimen\": true`.\n",
               "type": "text/plain"
             },
             "url": {
@@ -297,67 +297,6 @@
               "_postman_previewlanguage": "json"
             },
             {
-              "id": "3e023283-6f64-4d7a-b1a4-2b0478c153f9",
-              "name": "Abuse cap only: more than 10,000 calls a month on one key (20 × the free scans); resets on the 1st (UTC). Running past the 500 free scans never answers 429: the key keeps working and we contact you about a plan",
-              "originalRequest": {
-                "url": {
-                  "path": [
-                    "v1",
-                    "mrz"
-                  ],
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "query": [],
-                  "variable": []
-                },
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "multipart/form-data"
-                  },
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  },
-                  {
-                    "description": {
-                      "content": "Added as a part of security scheme: bearer",
-                      "type": "text/plain"
-                    },
-                    "key": "Authorization",
-                    "value": "Bearer <token>"
-                  }
-                ],
-                "method": "POST",
-                "body": {
-                  "mode": "formdata",
-                  "formdata": [
-                    {
-                      "description": {
-                        "content": "(Required) Photo or camera frame showing the document's MRZ",
-                        "type": "text/plain"
-                      },
-                      "key": "image",
-                      "type": "file",
-                      "contentType": "image/jpeg, image/png, image/webp"
-                    }
-                  ]
-                }
-              },
-              "status": "Too Many Requests",
-              "code": 429,
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "{\n  \"error\": \"<string>\",\n  \"limit\": \"<integer>\",\n  \"used\": \"<integer>\",\n  \"message\": \"<string>\"\n}",
-              "cookie": [],
-              "_postman_previewlanguage": "json"
-            },
-            {
               "id": "559ab8e8-5a31-44b7-b0a2-d1b4d055cbf4",
               "name": "The reader did not answer; retry",
               "originalRequest": {
@@ -441,7 +380,7 @@
   "variable": [
     {
       "key": "baseUrl",
-      "value": "https://vend-id.com"
+      "value": "https://api.vend-id.com"
     },
     {
       "key": "bearerToken",

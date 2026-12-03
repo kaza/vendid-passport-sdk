@@ -61,7 +61,7 @@ Same `command`, `args` and `env` as for Cursor, in that client's MCP settings (C
 
 ## Privacy
 
-`scan_mrz` sends the image to `https://vend-id.com/v1/mrz` (EU, Belgium), where it is read in memory and dropped:
+`scan_mrz` sends the image to `https://api.vend-id.com/v1/mrz` (EU, Belgium), where it is read in memory and dropped:
 nothing stored. `get_pricing` and `get_docs` fetch `https://vend-id.com/llms-full.txt` once per session. Nothing else
 leaves your machine.
 

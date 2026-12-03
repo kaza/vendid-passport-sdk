@@ -15,7 +15,7 @@ The call itself, for your own code:
 ```js
 const form = new FormData()
 form.append('image', new Blob([await readFile('passport.jpg')], { type: 'image/jpeg' }), 'passport.jpg')
-const res = await fetch('https://vend-id.com/v1/mrz', {
+const res = await fetch('https://api.vend-id.com/v1/mrz', {
   method: 'POST',
   headers: { Authorization: `Bearer ${process.env.VENDID_API_KEY}` },
   body: form,

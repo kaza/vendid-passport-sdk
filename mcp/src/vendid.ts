@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs'
 import { extname } from 'node:path'
 
-export const API = 'https://vend-id.com/v1/mrz'
+export const API = 'https://api.vend-id.com/v1/mrz'
 export const DOCS_URL = 'https://vend-id.com/llms-full.txt'
 export const GET_KEY = 'https://vend-id.com/sdk#get-key'
 

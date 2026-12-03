@@ -37,7 +37,7 @@ test('scanMrz posts the raw image with the key and returns status and body', asy
   let seen
   const fetchFake = async (url, init) => { seen = { url, init }; return new Response('{"error":"blurry"}', { status: 422 }) }
   const r = await scanMrz({ bytes: Buffer.from('img'), type: 'image/jpeg' }, 'vid_abc', fetchFake)
-  assert.equal(seen.url, 'https://vend-id.com/v1/mrz')
+  assert.equal(seen.url, 'https://api.vend-id.com/v1/mrz')
   assert.equal(seen.init.headers.Authorization, 'Bearer vid_abc')
   assert.equal(seen.init.headers['Content-Type'], 'image/jpeg')
   assert.deepEqual(r, { status: 422, body: { error: 'blurry' } })

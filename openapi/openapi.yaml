@@ -30,8 +30,10 @@ externalDocs:
   description: Full docs, mrz.js camera drop-in, examples
   url: https://vend-id.com/sdk/docs
 servers:
-  - url: https://vend-id.com
-    description: Production (EU, Belgium)
+  - url: https://api.vend-id.com
+    description: Production, GPU — the fastest read (EU, Belgium)
+  - url: https://api-cpu.vend-id.com
+    description: Production, CPU — always on, no cold start, a little slower per read; free, same key (EU)
 security:
   - apiKey: []
 tags:
@@ -45,7 +47,7 @@ paths:
       summary: Read the MRZ of a passport or ID card image
       description: |
         Body: `multipart/form-data` with the image in the field `image` (also accepted: `file`, `frame`), or the raw
-        image bytes with `Content-Type: image/jpeg`, `image/png` or `image/webp`. Max 10 MB. A photo of the data page
+        image bytes with `Content-Type: image/jpeg`, `image/png` or `image/webp`. Max 8 MB. A photo of the data page
         or a whole camera frame both work: the document is found in the image. CORS is open.
 
         The ICAO specimen passport (document number L898902C3, https://vend-id.com/sdk/specimen.jpg) is free and
@@ -114,25 +116,21 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/ReadFailed' }
         '413':
-          description: Image over 10 MB
+          description: Image over 8 MB
           content:
             application/json:
               schema:
                 type: object
-                required: [error]
+                required: [error, message]
                 properties:
-                  error: { type: string, const: body_too_large }
-              example: { error: body_too_large }
+                  error: { type: string, const: image_too_large }
+                  message: { type: string }
+              example: { error: image_too_large, message: The image is over 8 MB. Send a smaller photo. }
         '415':
           description: The bytes are not a JPEG, PNG or WebP image the reader can decode. Check the file; do not retry the same bytes.
           content:
             application/json:
               schema: { $ref: '#/components/schemas/UnsupportedImage' }
-        '429':
-          description: Abuse cap only: more than 10,000 calls a month on one key (20 × the free scans); resets on the 1st (UTC). Running past the 500 free scans never answers 429: the key keeps working and we contact you about a plan
-          content:
-            application/json:
-              schema: { $ref: '#/components/schemas/QuotaExceeded' }
         '502':
           description: The reader did not answer; retry
           content:
@@ -288,14 +286,6 @@ components:
             blurry: MRZ too blurry · check_digits: read, but the check digits don't match (no result beats a wrong one)
         reason: { type: [string, 'null'] }
         ms: { type: integer, minimum: 0 }
-    QuotaExceeded:
-      type: object
-      required: [error, limit, used, message]
-      properties:
-        error: { type: string, const: quota_exceeded }
-        limit: { type: integer }
-        used: { type: integer }
-        message: { type: string }
     EngineUnavailable:
       type: object
       required: [error, message]
