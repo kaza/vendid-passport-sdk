@@ -82,4 +82,4 @@ Conventions: examples stay dependency-free and runnable with one command; every 
 falls back to the specimen; nothing in this repo may contain a real key. Changes to the API's shape go into
 `docs/api.md`, `docs/response.schema.json`, `openapi/openapi.yaml` and `CHANGELOG.md` together.
 
-Contact: hello@spaetitogo.at · issues: https://github.com/kaza/vendid-passport-sdk/issues
+Contact: hello@spaetitogo.at · issues: https://github.com/vend-id/vendid-passport-sdk/issues

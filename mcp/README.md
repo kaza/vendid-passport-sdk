@@ -24,7 +24,7 @@ writes your integration.
 Node 20 or newer. The server is not on npm; build it from this repository:
 
 ```sh
-git clone https://github.com/kaza/vendid-passport-sdk.git
+git clone https://github.com/vend-id/vendid-passport-sdk.git
 cd vendid-passport-sdk/mcp
 npm install          # also builds dist/
 ```
