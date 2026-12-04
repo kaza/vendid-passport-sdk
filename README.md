@@ -24,7 +24,7 @@ JSON, with every ICAO 9303 check digit verified.
 
 This repository holds working examples and the API reference. The reading engine itself is closed source.
 
-**Live demo:** [guest check-in form that fills from a passport](https://kaza.github.io/vendid-passport-sdk/examples/web-checkin/)
+**Live demo:** [guest check-in form that fills from a passport](https://vend-id.github.io/vendid-passport-sdk/examples/web-checkin/)
 
 ## Quick start (60 seconds)
 
@@ -63,7 +63,7 @@ curl https://api.vend-id.com/v1/mrz -H "Authorization: Bearer $VENDID_API_KEY" -
 
 | Folder | What | Run |
 |---|---|---|
-| [`examples/web-checkin`](examples/web-checkin/) | Hotel check-in form that fills from a passport: camera, photo upload, specimen | [live](https://kaza.github.io/vendid-passport-sdk/examples/web-checkin/), or `python3 -m http.server` and open `/examples/web-checkin/` |
+| [`examples/web-checkin`](examples/web-checkin/) | Hotel check-in form that fills from a passport: camera, photo upload, specimen | [live](https://vend-id.github.io/vendid-passport-sdk/examples/web-checkin/), or `python3 -m http.server` and open `/examples/web-checkin/` |
 | [`examples/curl`](examples/curl/) | One `curl` call | `./examples/curl/scan.sh [image]` |
 | [`examples/node`](examples/node/) | Node 18+, no dependencies | `node examples/node/scan.mjs [image]` |
 | [`examples/python`](examples/python/) | Python 3.8+, standard library only | `python3 examples/python/scan.py [image]` |
@@ -111,7 +111,7 @@ logged with the key, time, outcome, duration and calling web origin only, for bi
 
 ## Support
 
-[hello@spaetitogo.at](mailto:hello@spaetitogo.at), or [open an issue](https://github.com/kaza/vendid-passport-sdk/issues)
+[hello@spaetitogo.at](mailto:hello@spaetitogo.at), or [open an issue](https://github.com/vend-id/vendid-passport-sdk/issues)
 for anything in these examples.
 
 ## Licence

@@ -3,7 +3,7 @@
 A guest check-in form that fills itself from a passport or ID card. Plain HTML and JavaScript, no build step:
 [`index.html`](index.html) loads `https://vend-id.com/sdk/mrz.js`, [`app.js`](app.js) puts the answer into the form.
 
-**Live:** https://kaza.github.io/vendid-passport-sdk/examples/web-checkin/
+**Live:** https://vend-id.github.io/vendid-passport-sdk/examples/web-checkin/
 
 Three ways in, all giving the same JSON:
 

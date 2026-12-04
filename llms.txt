@@ -10,21 +10,21 @@ Everything an AI assistant needs in one file (auth, every error, full mrz.js API
 
 ## Docs
 
-- [AGENTS.md](https://github.com/kaza/vendid-passport-sdk/blob/main/AGENTS.md): the shortest correct path to add passport scanning, facts to get right, prices
-- [API reference](https://github.com/kaza/vendid-passport-sdk/blob/main/docs/api.md): request, response fields, error codes, limits, mrz.js
-- [JSON Schema of the response](https://github.com/kaza/vendid-passport-sdk/blob/main/docs/response.schema.json)
-- [OpenAPI 3.1](https://raw.githubusercontent.com/kaza/vendid-passport-sdk/main/openapi/openapi.yaml) · [Postman collection](https://github.com/kaza/vendid-passport-sdk/blob/main/openapi/vendid-mrz-api.postman_collection.json)
+- [AGENTS.md](https://github.com/vend-id/vendid-passport-sdk/blob/main/AGENTS.md): the shortest correct path to add passport scanning, facts to get right, prices
+- [API reference](https://github.com/vend-id/vendid-passport-sdk/blob/main/docs/api.md): request, response fields, error codes, limits, mrz.js
+- [JSON Schema of the response](https://github.com/vend-id/vendid-passport-sdk/blob/main/docs/response.schema.json)
+- [OpenAPI 3.1](https://raw.githubusercontent.com/vend-id/vendid-passport-sdk/main/openapi/openapi.yaml) · [Postman collection](https://github.com/vend-id/vendid-passport-sdk/blob/main/openapi/vendid-mrz-api.postman_collection.json)
 - [Docs on vend-id.com](https://vend-id.com/sdk/docs) · [Markdown](https://vend-id.com/sdk/docs.md) · [Site index for LLMs](https://vend-id.com/llms.txt)
 
 ## Examples (MIT)
 
-- [Web check-in form](https://github.com/kaza/vendid-passport-sdk/tree/main/examples/web-checkin): camera, upload, specimen · [live](https://kaza.github.io/vendid-passport-sdk/examples/web-checkin/)
-- [Node 18+](https://github.com/kaza/vendid-passport-sdk/blob/main/examples/node/scan.mjs) · [Python](https://github.com/kaza/vendid-passport-sdk/blob/main/examples/python/scan.py) · [curl](https://github.com/kaza/vendid-passport-sdk/blob/main/examples/curl/scan.sh)
+- [Web check-in form](https://github.com/vend-id/vendid-passport-sdk/tree/main/examples/web-checkin): camera, upload, specimen · [live](https://vend-id.github.io/vendid-passport-sdk/examples/web-checkin/)
+- [Node 18+](https://github.com/vend-id/vendid-passport-sdk/blob/main/examples/node/scan.mjs) · [Python](https://github.com/vend-id/vendid-passport-sdk/blob/main/examples/python/scan.py) · [curl](https://github.com/vend-id/vendid-passport-sdk/blob/main/examples/curl/scan.sh)
 - [ICAO specimen passport](https://vend-id.com/sdk/specimen.jpg): free, never counted
 
 ## MCP server
 
-- [mcp/](https://github.com/kaza/vendid-passport-sdk/tree/main/mcp): stdio server with `scan_mrz` (image path or base64), `get_pricing`, `get_docs(topic)`; install for Claude Code, Cursor and other MCP clients
+- [mcp/](https://github.com/vend-id/vendid-passport-sdk/tree/main/mcp): stdio server with `scan_mrz` (image path or base64), `get_pricing`, `get_docs(topic)`; install for Claude Code, Cursor and other MCP clients
 
 ## Product and trust
 

@@ -1,7 +1,7 @@
 # Roadmap
 
 What developers get from VendID, and when. ✅ live · 🔜 next · 📋 planned.
-Something missing that you need? [Open an issue](https://github.com/kaza/vendid-passport-sdk/issues) or write to
+Something missing that you need? [Open an issue](https://github.com/vend-id/vendid-passport-sdk/issues) or write to
 [hello@spaetitogo.at](mailto:hello@spaetitogo.at): requests move items up.
 
 ## VendID MRZ API (server side)
@@ -52,7 +52,7 @@ Something missing that you need? [Open an issue](https://github.com/kaza/vendid-
 | | Item | Notes |
 |---|---|---|
 | ✅ | Support by e-mail | [hello@spaetitogo.at](mailto:hello@spaetitogo.at), answered by the engineers who build it |
-| ✅ | GitHub issues | [Issues](https://github.com/kaza/vendid-passport-sdk/issues) on this repository |
+| ✅ | GitHub issues | [Issues](https://github.com/vend-id/vendid-passport-sdk/issues) on this repository |
 | ✅ | Changelog | [CHANGELOG.md](CHANGELOG.md) |
 | 🔜 | DPA and GDPR documentation | Data processing agreement to sign online, list of sub-processors, data-flow description |
 | 🔜 | Status page | Live state of the API and response times |

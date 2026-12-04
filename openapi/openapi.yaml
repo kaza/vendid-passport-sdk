@@ -23,7 +23,7 @@ info:
     url: https://vend-id.com/sdk
   license:
     name: Proprietary (API); examples MIT
-    url: https://github.com/kaza/vendid-passport-sdk/blob/main/LICENSE
+    url: https://github.com/vend-id/vendid-passport-sdk/blob/main/LICENSE
   x-logo:
     url: https://vend-id.com/sdk/assets/brand/vendid-logo-300.png
 externalDocs:
