@@ -28,6 +28,6 @@ Everything an AI assistant needs in one file (auth, every error, full mrz.js API
 
 ## Product and trust
 
-- [Product page, prices, sign-up](https://vend-id.com/sdk) · [Live scanner](https://vend-id.com/sdk/try/)
+- [Product page, prices, sign-up](https://vend-id.com/sdk) · [Live scanner](https://vend-id.com/mrz-scanner)
 - [Trust center](https://vend-id.com/trust) · [Privacy](https://vend-id.com/privacy) · [DPA](https://vend-id.com/dpa) · [Security](https://vend-id.com/security)
 - Contact: hello@spaetitogo.at
